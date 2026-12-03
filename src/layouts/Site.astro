@@ -1,0 +1,66 @@
+---
+// The frame for the marketing pages (homepage, How it works, Pricing…):
+// page title and description for search, link-preview tags, the
+// header and the footer. Help and Guides use Starlight's own frame.
+import '@fontsource-variable/inter';
+import '@fontsource/cormorant-garamond/600.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Each page's own preview picture comes later (website plan: link
+// previews); until then shares show the title and description only.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bonmotic" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="/" class="brand" aria-label="Bonmotic home">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>Bonmotic</span>
+        </a>
+        <nav class="header-nav" aria-label="Main">
+          <a href="/how-it-works/" class="nav-hide-small">How it works</a>
+          <a href="/help/">Help</a>
+          <a href="https://app.bonmotic.com/sign-in" class="nav-hide-small">Sign in</a>
+          <a href="/#early-access" class="btn btn-solid btn-small">Request early access</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>An independent software company based in Portland, Oregon.</p>
+        <nav aria-label="Footer">
+          <a href="mailto:hello@bonmotic.com">hello@bonmotic.com</a>
+          <a href="/help/">Help</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

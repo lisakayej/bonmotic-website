@@ -1,0 +1,23 @@
+/* Help and Guides: Starlight's own layout, recolored to Bonmotic's
+   palette and fonts so it looks related to the homepage but reads
+   like documentation. */
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+/* Dark mode (Starlight's default theme) */
+:root {
+  --sl-font: var(--font-body);
+  --sl-color-accent-low: var(--primary-700);
+  --sl-color-accent: var(--primary-400);
+  --sl-color-accent-high: var(--primary-200);
+}
+
+/* Light mode */
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--primary-200);
+  --sl-color-accent: var(--primary-500);
+  --sl-color-accent-high: var(--primary-700);
+  --sl-color-white: var(--grey-900);
+  --sl-color-gray-1: var(--grey-800);
+  --sl-color-gray-2: var(--grey-700);
+}

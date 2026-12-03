@@ -1,0 +1,175 @@
+---
+// Homepage, following the "Homepage outline" in the Bonmotic website
+// plan. Wording comes from the plan and the Website pitch section of
+// the Feature Plan: only shipped features are pitched, and anything
+// else is labeled "Coming soon". Dashed boxes mark the screenshots and
+// video still to be made.
+import Site from '../layouts/Site.astro';
+
+const title = 'Bonmotic: turn any email into an editable one';
+const description =
+  'Bonmotic rebuilds a screenshot, a Figma or Canva design, or any email as an editable drag-and-drop email in your client’s brand, ready for Klaviyo, Mailchimp or anywhere else. Free during early access.';
+
+const sources = [
+  { name: 'Screenshot', note: 'Any email you admire', href: '/help/' },
+  { name: 'Figma', note: 'Export a frame as a picture', href: '/help/' },
+  { name: 'Canva', note: 'Download the design', href: '/help/' },
+  { name: 'An email from your inbox', note: 'Save it as an .eml file', href: '/help/' },
+  { name: 'HTML or MJML', note: 'From an AI tool or a developer', href: '/help/' },
+];
+
+const questions = [
+  {
+    q: 'Do I need to code?',
+    a: 'No. Everything is drag and drop. If you do write code, the Custom HTML block keeps your code exactly as written.',
+  },
+  {
+    q: 'Which sending tools does it work with?',
+    a: 'Export is written for Klaviyo, Mailchimp, Shopify Messaging (Shopify Email) and Omnisend, each with the unsubscribe link that tool expects. Any other tool that accepts HTML works too.',
+  },
+  {
+    q: 'Are my emails mine to take elsewhere?',
+    a: 'Yes. Export the HTML or the MJML as often as you like, on every plan.',
+  },
+  {
+    q: 'What does the AI do, and whose AI is it?',
+    a: 'Create with AI writes a ready-made prompt for the ChatGPT or Claude you already use, and brings the result back as an editable email. There are no credits to buy. AI does the layout; your words carry the message.',
+  },
+  {
+    q: 'What will it cost?',
+    a: 'Bonmotic is free during early access. AI included. Unlimited exports.',
+  },
+];
+---
+<Site title={title} description={description}>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="display">Any email you love.<br />Your client’s brand.<br />Ready to edit.</h1>
+      <p class="lead">
+        Drop in a screenshot, a Figma or Canva design, or any email. Bonmotic rebuilds it as an editable
+        drag-and-drop email in your client’s brand, ready for Klaviyo, Mailchimp or anywhere else.
+      </p>
+      <div class="actions">
+        <a href="#early-access" class="btn btn-solid">Request early access</a>
+        <span class="muted small">Free during early access.</span>
+      </div>
+      <div class="placeholder video">
+        Proof video, 30–45 seconds: a screenshot goes in, an editable email comes out,<br />
+        a word gets changed, the phone preview opens.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Start from anything</p>
+      <h2>Every email you’ve admired is a starting point.</h2>
+      <div class="tiles">
+        {sources.map((s) => (
+          <a class="tile" href={s.href}>{s.name}<span>{s.note}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cards">
+        <div class="card">
+          <div class="placeholder">Screenshot: an imported email as blocks</div>
+          <h3>Real blocks, live text</h3>
+          <p>Imports come back as drag-and-drop blocks with live text, not a picture, so every word can be edited and read.</p>
+        </div>
+        <div class="card">
+          <div class="placeholder">Screenshot: Fill in from a website</div>
+          <h3>Every client’s brand, filled in for you</h3>
+          <p>
+            Paste the client’s website and get their colors, fonts, logo and social links.
+            Then keep several brands in one account and pick one for each new email. <span class="badge">Coming soon</span>
+          </p>
+        </div>
+        <div class="card">
+          <div class="placeholder">Screenshot: the export window</div>
+          <h3>Works with what your clients send from</h3>
+          <p>Export to Klaviyo, Mailchimp, Shopify Email, Omnisend or anything else, with the right unsubscribe links, as often as you like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Right on every phone</p>
+      <h2>Designed on desktop, checked on phones.</h2>
+      <p class="lead">
+        Big desktop spacing shrinks on phones automatically. Text gets its own phone size, columns can stack in
+        reverse, and buttons can fill the width so they’re easy to tap.
+      </p>
+      <div class="split">
+        <div class="placeholder">The same email on desktop</div>
+        <div class="placeholder">…and on a phone</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">Built for freelancers and small agencies</p>
+      <h2>One place for every client’s emails.</h2>
+      <p class="lead">
+        Keep each client’s brand ready, start new emails from anything they send you, and export as often as the
+        job needs, with no export limits. Clients can comment and approve from a preview link. <span class="badge">Coming soon</span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow faq">
+      <h2>Questions</h2>
+      {questions.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section id="early-access">
+    <div class="wrap narrow">
+      <div class="early">
+        <h2>Request early access</h2>
+        <p class="muted">Bonmotic is invite-only while it’s in early access. Tell us a little about how you work and we’ll email you when there’s a spot.</p>
+        <!-- Placeholder: the form starts sending in build step 3 (each
+             request emailed to hello@bonmotic.com). -->
+        <form onsubmit="return false">
+          <div class="form-row">
+            <label for="ea-email">Email</label>
+            <input id="ea-email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-row">
+            <label for="ea-send">What do you use to send email today?</label>
+            <select id="ea-send">
+              <option>Klaviyo</option>
+              <option>Mailchimp</option>
+              <option>Shopify Email</option>
+              <option>Omnisend</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="ea-design">How do you design emails now?</label>
+            <select id="ea-design">
+              <option>Figma or Canva first</option>
+              <option>Straight in my sending tool</option>
+              <option>I code them</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-solid" disabled>Request early access</button>
+          <p class="muted small">The form starts working in the next step.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Site>

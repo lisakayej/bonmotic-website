@@ -1,0 +1,8 @@
+# Bonmotic's public website. Every page may be read by search engines
+# and AI search tools (Googlebot, Bingbot, OAI-SearchBot,
+# Claude-SearchBot, PerplexityBot and the rest). The app at
+# app.bonmotic.com has its own robots.txt that blocks everything.
+User-agent: *
+Allow: /
+
+Sitemap: https://bonmotic.com/sitemap-index.xml
