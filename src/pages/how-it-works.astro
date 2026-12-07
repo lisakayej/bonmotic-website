@@ -1,0 +1,130 @@
+---
+// How it works: one designer's job, start to finish, in five steps.
+// Follows "How it works page" under First-pass revisions in the
+// Bonmotic website plan (agreed Dec 6, 2026). Dashed boxes mark the
+// clips still to be made; each step links to its Help page (most
+// point to the Help home until those pages are written).
+//
+// Only shipped features are pitched; the rest is labeled "Coming soon".
+// Before launch (Checklist): the Outlook, Gmail and dark-mode claim
+// must be confirmed by the rendering test, or come off. The page goes
+// live once the walkthrough video and two or three clips exist.
+import Site from '../layouts/Site.astro';
+
+const title = 'How Bonmotic works: from design to export in five steps';
+const description =
+  'One email, start to finish: bring a Figma, Canva, screenshot or AI design, make it your client’s, polish it, check it holds up, and export it to their sending tool.';
+
+const steps = [
+  {
+    heading: 'Bring the design',
+    text: [
+      'Start from a Figma or Canva mockup, a screenshot of an email you admire, a draft from ChatGPT or Claude, or your own HTML or MJML.',
+      'Bonmotic rebuilds it as drag-and-drop blocks with real text, not a picture.',
+    ],
+    clip: 'Clip: a Figma export goes in and comes back as editable blocks',
+    help: { label: 'Three ways to start an email', href: '/help/' },
+  },
+  {
+    heading: 'Make it your client’s',
+    text: [
+      'Your client’s words stay exactly as written. Paste their website to fill in their colors, fonts, logo and social links.',
+    ],
+    soon: 'Keep several brands in one account and pick one for each new email.',
+    clip: 'Clip: Fill in from a website, then the email taking on the brand',
+    help: { label: 'Set up your brand', href: '/help/' },
+  },
+  {
+    heading: 'Polish it yourself',
+    text: [
+      'AI drafts. The builder polishes. Change a word, a color or a button directly, instead of re-prompting and hoping nothing else moves.',
+      'No trip back to Figma for every word change.',
+    ],
+    clip: 'Clip: one headline changed in seconds',
+    help: { label: 'How an email is built', href: '/help/' },
+  },
+  {
+    heading: 'Check it holds up',
+    text: [
+      'Open the phone view: columns stack, big spacing shrinks and buttons can fill the width. Every email is built from email-safe code, so it holds up in Outlook, Gmail and dark mode.',
+    ],
+    soon: 'A check before export flags broken links, missing alt text, low contrast and a logo that disappears in dark mode.',
+    clip: 'Clip: the phone view, then the same email in Outlook and dark mode',
+    help: { label: 'Make your email look right on phones', href: '/help/phones/' },
+  },
+  {
+    heading: 'Get sign-off and send',
+    text: [
+      'Export to Klaviyo, Mailchimp, Shopify Email or Omnisend, each with the unsubscribe link that tool expects, or copy the HTML for any other tool. Export as often as you like.',
+    ],
+    soon: 'Send your client one preview link. They comment on the exact block and approve a specific version, with no account to create.',
+    clip: 'Clip: the export window, then the finished email in Klaviyo',
+    help: { label: 'Export your email', href: '/help/' },
+  },
+];
+---
+<Site title={title} description={description}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h1 class="display">From design to your client’s inbox, in five steps.</h1>
+      <p class="lead">Here’s one email, start to finish, the way a freelance email designer makes it in Bonmotic.</p>
+      <div class="placeholder video">
+        Walkthrough video, 60–90 seconds: one email from design to export, following the five steps below.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <div class="step-text">
+              <p class="step-number">Step {i + 1}</p>
+              <h2>{s.heading}</h2>
+              {s.text.map((t) => <p>{t}</p>)}
+              {s.soon && <p>{s.soon} <span class="badge">Coming soon</span></p>}
+              <p class="small"><a href={s.help.href}>Help: {s.help.label} →</a></p>
+            </div>
+            <div class="placeholder step-clip">{s.clip}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="early">
+        <h2>What Bonmotic doesn’t do</h2>
+        <ul>
+          <li>It doesn’t send email or manage your lists. Sending, personalization and product feeds stay in your sending tool.</li>
+          <li>It doesn’t keep a template library. Every email starts from your client’s brand and a design you bring.</li>
+          <li>It doesn’t copy imports line for line. They’re rebuilt as clean blocks, so hand-tuned Outlook code doesn’t come through as written.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">If you write code</p>
+      <h2>Your code is welcome too.</h2>
+      <p class="lead">
+        Import HTML or MJML, export clean HTML or MJML as often as you like, and use the Custom HTML block for any
+        code that must stay exactly as written.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Try it on your next client email.</h2>
+      <div class="actions">
+        <a href="/#early-access" class="btn btn-solid">Request early access</a>
+        <span class="muted small">Free during early access.</span>
+      </div>
+    </div>
+  </section>
+</Site>

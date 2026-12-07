@@ -1,6 +1,6 @@
 # Bonmotic
 
-> Bonmotic is an email builder that turns any email into an editable one. It rebuilds a screenshot, a Figma or Canva design, an email file or HTML as drag-and-drop blocks with live text, in a client's brand, and exports it for Klaviyo, Mailchimp, Shopify Email, Omnisend or any tool that accepts HTML. Free during early access.
+> Bonmotic turns any email design (a Figma or Canva mockup, a screenshot, or an AI draft) into an editable email with real text, in your client's brand, ready for Klaviyo, Mailchimp or any sending tool. It is built for freelance email designers and small agencies. Free during early access.
 
 ## Help
 
